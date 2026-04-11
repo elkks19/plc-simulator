@@ -1,12 +1,8 @@
 <script lang="ts">
-	import { Play, Plus, type LucideIcon } from "@lucide/svelte";
+	import { Plus, type LucideIcon } from "@lucide/svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import Button from "./ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 	import * as NavigationMenu from "$lib/components/ui/navigation-menu/index.js";
-    import { useSimulationState } from "$lib/SimulationState.svelte";
-
-	const simulationState = useSimulationState();
 
 	const fileItems: ListItemProps[] = [
 		{
@@ -117,7 +113,7 @@
 	</li>
 {/snippet}
 
-<NavigationMenu.Root viewport={false} class="z-10 flex justify-between max-w-full!">
+<NavigationMenu.Root viewport={false} class="z-10">
 	<NavigationMenu.List class="flex-wrap grow">
 		<NavigationMenu.Item>
 			<NavigationMenu.Trigger>Archivo</NavigationMenu.Trigger>
@@ -175,8 +171,4 @@
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
 	</NavigationMenu.List>
-
-	<Button size="icon-lg" onclick={simulationState.run}>
-		<Play />
-	</Button>
 </NavigationMenu.Root>

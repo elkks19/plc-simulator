@@ -11,8 +11,6 @@
 
 <SvelteFlowProvider>
 	<DnDProvider>
-		<main class="h-screen w-full flex flex-col overflow-hidden">
-			{@render children()}
-		</main>
+		{@render children()}
 	</DnDProvider>
 </SvelteFlowProvider>

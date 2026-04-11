@@ -3,25 +3,35 @@
 	import { useUIState } from "$lib/UIState.svelte";
 
 	import QuickAccessBar from "$lib/components/QuickAccessBar.svelte";
-	import Timer from "$lib/nodes/Timer.svelte";
-	import NCContact from "$lib/nodes/NCContact.svelte";
-	import PositivePower from "$lib/nodes/PositivePower.svelte";
 	import Sheet from "$lib/components/Sheet.svelte";
+	import SimulationButton from "$lib/components/SimulationButton.svelte";
+
+	import {
+		Battery,
+		DCPowerSupply,
+		NCContact,
+		NOContact,
+		PushButton,
+		Timer,
+	} from "$lib/nodes";
 
 	let uiState = useUIState();
 
 	const nodeTypes = {
+		battery: Battery,
+		dcPowerSupply: DCPowerSupply,
+		ncContact: NCContact,
+		noContact: NOContact,
+		pushButton: PushButton,
 		timer: Timer,
-		noContact: NCContact,
-		positivePower: PositivePower,
 	};
 </script>
 
-<Sheet bind:this={uiState.sheet}/>
+<main class="h-screen w-full flex flex-col overflow-hidden">
+	<Sheet bind:this={uiState.sheet} />
 
-<QuickAccessBar />
+	<QuickAccessBar />
 
-<div class="size-full z-1">
 	<SvelteFlow
 		bind:nodes={uiState.nodes}
 		bind:edges={uiState.edges}
@@ -29,5 +39,7 @@
 	>
 		<Background variant={BackgroundVariant.Dots} />
 	</SvelteFlow>
-</div>
 
+	<!-- NOTE: THIS IS AN ABSOLUTE POSITIONED ELEMENT ON THE BOTTOM RIGHT PART OF THE PAGE -->
+	<SimulationButton />
+</main>

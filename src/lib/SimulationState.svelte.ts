@@ -1,11 +1,5 @@
-import { useSvelteFlow } from '@xyflow/svelte';
-
 export class SimulationState {
 	running = $state(false);
-
-	run() {
-		this.running = true;
-	}
 }
 
 let state: SimulationState | null = null;
