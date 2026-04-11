@@ -1,4 +1,6 @@
-import { type Node, type Edge } from '@xyflow/svelte';
+import type { Node, Edge } from '@xyflow/svelte';
+import { type FormProps, type FormType } from './forms';
+import Sheet from "$lib/components/Sheet.svelte"
 
 export class UIState {
 	nodes = $state.raw<Node[]>([
@@ -9,6 +11,20 @@ export class UIState {
 	edges= $state.raw<Edge[]>([
 		{ id: "e1-2", source: "1", target: "2", type: "step" },
 	]);
+
+	sheet = $state<Sheet | null>(null);
+
+	openEditForm<T extends FormType>(type: T, args: FormProps<T>) {
+		// TODO: handle this error
+		if (!this.sheet) { return }
+		this.sheet.open(type, args);
+	}
+
+	closeEditForm() {
+		// TODO: handle this error
+		if (!this.sheet) { return }
+		this.sheet.close();
+	}
 }
 
 let state: UIState | null = null;
