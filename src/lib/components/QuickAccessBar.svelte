@@ -3,6 +3,9 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$lib/utils.js";
 	import * as NavigationMenu from "$lib/components/ui/navigation-menu/index.js";
+    import { IsMobile } from "$lib/hooks/is-mobile.svelte";
+
+  	const isMobile = new IsMobile();
 
 	const fileItems: ListItemProps[] = [
 		{
@@ -113,7 +116,7 @@
 	</li>
 {/snippet}
 
-<NavigationMenu.Root viewport={false} class="z-10">
+<NavigationMenu.Root viewport={isMobile.current} class="z-10">
 	<NavigationMenu.List class="flex-wrap grow">
 		<NavigationMenu.Item>
 			<NavigationMenu.Trigger>Archivo</NavigationMenu.Trigger>

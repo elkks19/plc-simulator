@@ -1,11 +1,9 @@
 <script lang="ts">
 	import { fade } from "svelte/transition";
-	import { Position, useSvelteFlow, type NodeProps } from "@xyflow/svelte";
+	import { Position, type NodeProps } from "@xyflow/svelte";
 	import { Handle } from "@xyflow/svelte";
 
-	let { id, data, isConnectable }: NodeProps = $props();
-
-	let { updateNodeData } = useSvelteFlow();
+	let { data, isConnectable }: NodeProps = $props();
 
 	import { onMount } from "svelte";
 

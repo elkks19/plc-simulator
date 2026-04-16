@@ -1,24 +1,25 @@
 <script lang="ts">
 	import * as Sheet from "$lib/components/ui/sheet/index.js";
-	import { formsMap, type FormProps, type FormType } from '$lib/forms';
+	import { formsMap, type FormType, type FormsMap } from "$lib/forms";
+	import type { Node } from "@xyflow/svelte";
 
 	let isOpen = $state(false);
 
-	let activeForm = $state<{
-		Form: (typeof formsMap)[FormType];
-		props: FormProps<FormType>;
-	} | null>(null);
+	let Form = $state<FormsMap[FormType] | null>(null);
+	let node = $state<Node | null>(null);
+	export function open(type: FormType, n: Node) {
+		Form = formsMap[type];
+		node = n;
 
-	export function open<T extends FormType>(type: T, args: FormProps<T>) {
-		activeForm = {
-			Form: formsMap[type],
-			props: args,
-		} as {
-			Form: (typeof formsMap)[T];
-			props: FormProps<T>;
-		};
+		if (!n) return;
 
 		isOpen = true;
+	}
+
+	export function close() {
+		isOpen = false;
+		Form = null;
+		node = null;
 	}
 </script>
 
@@ -28,9 +29,8 @@
 			<Sheet.Title>Configuración</Sheet.Title>
 		</Sheet.Header>
 
-		{#if activeForm}
-			<activeForm.Form {...activeForm.props} />
+		{#if Form && node}
+			<Form {node} />
 		{/if}
 	</Sheet.Content>
-
 </Sheet.Root>

@@ -1,7 +1,9 @@
 <script lang="ts">
-	let { id }: { id: string; } = $props();
+    import type { Node } from "@xyflow/svelte";
+
+	let { node }: { node: Node }= $props();
 </script>
 
 <div>
-	{id}
+	{node.id}
 </div>
