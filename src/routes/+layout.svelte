@@ -1,8 +1,9 @@
 <script lang="ts">
-	import './main.css';
-	import favicon from '$lib/assets/favicon.svg';
-  	import { SvelteFlowProvider } from '@xyflow/svelte';
-  	import DnDProvider from '$lib/DnDProvider.svelte';
+	import "./main.css";
+	import favicon from "$lib/assets/favicon.svg";
+	import { SvelteFlowProvider } from "@xyflow/svelte";
+	import { Toaster } from "$lib/components/ui/sonner";
+	import DnDProvider from "$lib/DnDProvider.svelte";
 
 	let { children } = $props();
 </script>
@@ -11,6 +12,8 @@
 
 <SvelteFlowProvider>
 	<DnDProvider>
+		<Toaster position="top-right" />
+
 		{@render children()}
 	</DnDProvider>
 </SvelteFlowProvider>

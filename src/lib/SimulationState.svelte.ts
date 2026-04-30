@@ -1,10 +1,14 @@
+import { useUIState } from "./UIState.svelte";
+
 export class SimulationState {
 	running = $state(false);
+	uiState = useUIState();
 
 	constructor() {
 		$effect(() => {
 			console.log('running', this.running);
 		})
+		// let firstNode = this.uiState.nodes[0];
 	}
 }
 

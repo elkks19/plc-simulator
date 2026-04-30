@@ -1,59 +1,24 @@
 <script lang="ts">
-	import { fade } from "svelte/transition";
-	import { Position, type NodeProps } from "@xyflow/svelte";
-	import { Handle } from "@xyflow/svelte";
+	import pushButtonImg from "$lib/assets/pushButton.png";
+	import { type NodeProps } from "@xyflow/svelte";
 
-	let { data, isConnectable }: NodeProps = $props();
-
-	import { onMount } from "svelte";
-
-	let seconds = $state(4); // tiempo inicial
-	let visible = $state(true);
-
-	onMount(() => {
-		const interval = setInterval(() => {
-			if (seconds > 0) {
-				seconds -= 1;
-			} else {
-				clearInterval(interval);
-				// visible = false;
-			}
-		}, 1000);
-
-		return () => clearInterval(interval);
-	});
-
-	const DEFAULT_HANDLE_STYLE = "width: 10px; height: 10px; bottom: -5px;";
+	let { data }: NodeProps = $props();
 </script>
 
-{#if visible}
-	<div class="text-updater-node" out:fade>
-		<div>
-			<label for="text">Tiempo restante: {seconds}</label>
+<div>
+	<div class="aspect-square h-12 border border-solid rounded-md cursor-grab">
+		<label
+			class="absolute -top-7 w-full text-center text-xl"
+			for="variableName"
+		>
+			{data.variableName || "??"}
+		</label>
 
-			<Handle type="target" position={Position.Left} />
-			<Handle type="source" position={Position.Right} />
-			<Handle
-				id="red"
-				type="source"
-				position={Position.Bottom}
-				style="{DEFAULT_HANDLE_STYLE}; left: 15%; background: red;"
-				{isConnectable}
-			/>
-			<Handle
-				id="blue"
-				type="source"
-				position={Position.Bottom}
-				style="{DEFAULT_HANDLE_STYLE}; left: 50%; background: blue;"
-				{isConnectable}
-			/>
-			<Handle
-				id="orange"
-				type="source"
-				position={Position.Bottom}
-				style="{DEFAULT_HANDLE_STYLE}; left: 85%; background: orange;"
-				{isConnectable}
-			/>
-		</div>
+		<img
+			alt="Component icon"
+			src={pushButtonImg}
+			class="size-full"
+			style="image-rendering: pixelated;"
+		/>
 	</div>
-{/if}
+</div>
