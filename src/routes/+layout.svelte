@@ -1,6 +1,6 @@
 <script lang="ts">
 	import "./main.css";
-	import favicon from "$lib/assets/favicon.svg";
+	import favicon from "$lib/assets/favicon.svg?url";
 	import { SvelteFlowProvider } from "@xyflow/svelte";
 	import { Toaster } from "$lib/components/ui/sonner";
 	import DnDProvider from "$lib/DnDProvider.svelte";

@@ -8,7 +8,10 @@ export class SimulationState {
 		$effect(() => {
 			console.log('running', this.running);
 		})
-		// let firstNode = this.uiState.nodes[0];
+	}
+
+	topoSort() {
+		console.log('test')
 	}
 }
 

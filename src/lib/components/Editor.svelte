@@ -3,6 +3,7 @@
 		Background,
 		BackgroundVariant,
 		SvelteFlow,
+		Controls,
 		useSvelteFlow,
 		type Node,
 	} from "@xyflow/svelte";
@@ -20,7 +21,7 @@
 	} from "$lib/nodes";
 	import { useDnD } from "$lib/DnDProvider.svelte";
 	import { useSimulationState } from "$lib/SimulationState.svelte";
-    import { toast } from "svelte-sonner";
+	import { toast } from "svelte-sonner";
 
 	const uiState = useUIState();
 	const simulationState = useSimulationState();
@@ -57,13 +58,19 @@
 
 	const onnodeclick = (evt: { node: Node }) => {
 		if (simulationState.running) {
-			toast.warning("Debe detener la simulación para poder editar los nodos");
+			toast.warning(
+				"Debe detener la simulación para poder editar los nodos",
+			);
 			return;
-		};
+		}
 
 		const node = evt.node;
 		uiState.openEditForm(node.type as FormType, node);
 	};
+
+	const onconnect = () => {
+		simulationState.topoSort();
+	}
 
 	const nodeTypes = {
 		battery: Battery,
@@ -85,10 +92,11 @@
 	bind:edges={uiState.edges}
 	{nodeTypes}
 	{defaultEdgeOptions}
-
 	{ondrop}
 	{ondragover}
 	{onnodeclick}
+	{onconnect}
 >
 	<Background variant={BackgroundVariant.Dots} />
+	<Controls />
 </SvelteFlow>
